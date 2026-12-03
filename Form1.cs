@@ -1,5 +1,6 @@
 using Microsoft.VisualBasic.ApplicationServices;
 using System;
+using System.ComponentModel;
 using System.ComponentModel.Design.Serialization;
 using System.Diagnostics.CodeAnalysis;
 using System.DirectoryServices.ActiveDirectory;
@@ -27,6 +28,11 @@ namespace catan
         Button MenuButton;
         Button NextTurnButton;
         Button ResetButton;
+
+        Button BuyDevelopmentCardButton;
+        ListBox DevelopmentCardList;
+        Button PlayDevelopmentCardButton;
+
 
         MasterPaint.Utils utils;
         MasterPaint.Menu Menu;
@@ -201,8 +207,79 @@ namespace catan
             ResetButton.BackColor = Color.Bisque;
             ResetButton.Click += ResetButton_Click;
             this.Controls.Add(ResetButton);
-        }
 
+            BuyDevelopmentCardButton = new Button();
+            BuyDevelopmentCardButton.Location = new Point(20, 525);
+            BuyDevelopmentCardButton.Size = new Size(350, 60);
+            BuyDevelopmentCardButton.Text = "Buy Development Card";
+            BuyDevelopmentCardButton.Font = new Font("Georgia", 15, FontStyle.Bold);
+            BuyDevelopmentCardButton.BackColor = Color.Bisque;
+            BuyDevelopmentCardButton.Click += BuyDevelopmentCardButton_Click;
+            this.Controls.Add(BuyDevelopmentCardButton);
+
+            DevelopmentCardList = new ListBox();
+            DevelopmentCardList.Location = new Point(20, 600);
+            DevelopmentCardList.Size = new Size(350, 120);
+            DevelopmentCardList.Font = new Font("Georgia", 12, FontStyle.Bold);
+            DevelopmentCardList.DisplayMember = "Name";
+            this.Controls.Add(DevelopmentCardList);
+
+            PlayDevelopmentCardButton = new Button();
+            PlayDevelopmentCardButton.Location = new Point(20, 735);
+            PlayDevelopmentCardButton.Size = new Size(350, 60);
+            PlayDevelopmentCardButton.Text = "Play development Card";
+            PlayDevelopmentCardButton.Font = new Font("Georgia",15, FontStyle.Bold);
+            PlayDevelopmentCardButton.BackColor = Color.Bisque;
+            PlayDevelopmentCardButton.Click += PlayDevelopmentCardButton_Click;
+            this.Controls.Add(PlayDevelopmentCardButton);
+        }
+        private void PlayDevelopmentCardButton_Click(object? sender, EventArgs e)
+        {
+            Player currentPlayer = gameManager.Players[gameManager.CurrentPlayerIndex];
+            DevelopmentCard? selectedCard = DevelopmentCardList.SelectedItem as DevelopmentCard;
+            if (selectedCard == null)
+            {
+                MessageBox.Show("Please select a development Card");
+                return;
+            }
+            if(gameManager.PlayDevelopmentCard(currentPlayer,selectedCard) == true)
+            {
+                MessageBox.Show(selectedCard.Name + "Played");
+                RefreshDevelopmentCards();
+                this.Invalidate();
+            }
+            else
+            {
+                MessageBox.Show("Unable to play Development Card");
+            }
+        }
+        private void RefreshDevelopmentCards()
+        {
+            Player currentPlayer = gameManager.Players[gameManager.CurrentPlayerIndex];
+            DevelopmentCardList.Items.Clear();
+            foreach (DevelopmentCard card in currentPlayer.DevelopmentCards)
+            {
+                DevelopmentCardList.Items.Add(card);
+            }
+        }
+        private void BuyDevelopmentCardButton_Click(object? sender, EventArgs e)
+        {
+            Player currentPlayer = gameManager.Players[gameManager.CurrentPlayerIndex];
+            if(gameManager.BuyDevelopmentCard(currentPlayer) == true)
+            {
+                MessageBox.Show("Development Card Purchased");
+                RefreshDevelopmentCards();
+                if(gameManager.CheckWin(currentPlayer) == true)
+                {
+                    MessageBox.Show(currentPlayer.Username + "Wins!");
+                }
+                this.Invalidate();
+            }
+            else
+            {
+                MessageBox.Show("Unable to Purchase Development Card");
+            }
+        }
         private void ResetButton_Click(object? sender, EventArgs e)
         {
             foreach (BuildingPoint point in gameManager.Board.BuildingPoints)
@@ -214,6 +291,7 @@ namespace catan
             {
                 edge.RoadOwner = null;
             }
+
             gameManager.CurrentPlayerIndex = 0;
             gameManager.SetupPlacementNumber = 0;
             gameManager.WaitingForRoad = false;
@@ -222,6 +300,8 @@ namespace catan
             gameManager.WaitingForTheif = false;
             gameManager.Theif = new Theif (gameManager.Board);
             gameManager.GameOver = false;
+            gameManager.LargestArmyPlayerIndex = -1;
+            gameManager.KnightsPlayed = new int[gameManager.Players.Count];
 
             foreach (Player player in gameManager.Players)
             {
@@ -231,6 +311,7 @@ namespace catan
             player.Wheat = 0;
             player.Ore = 0;
             player.TotalVictoryPoints = 0;
+            player.DevelopmentCards.Clear();
             }
             
             if (gameManager.GameMode == "Catan")
@@ -243,6 +324,7 @@ namespace catan
             }
             hoveredEdge = null;
             hoveredPoint = null;
+            RefreshDevelopmentCards();
             this.Invalidate();
         }
 
@@ -255,7 +337,7 @@ namespace catan
 
             }*/
             gameManager.NextTurn();
-
+            RefreshDevelopmentCards();
             hoveredEdge = null;
             hoveredPoint = null;
             this.Invalidate();
