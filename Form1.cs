@@ -233,6 +233,43 @@ namespace catan
             PlayDevelopmentCardButton.Click += PlayDevelopmentCardButton_Click;
             this.Controls.Add(PlayDevelopmentCardButton);
         }
+
+        private string SelectResource()
+        {
+            using (Form ResourceSelection = new Form())
+            {
+                ResourceSelection.Text = "Select resource";
+                ResourceSelection.Size = new Size(300, 20);
+                ResourceSelection.StartPosition = FormStartPosition.CenterParent;
+
+                ComboBox ResourceList = new ComboBox();
+                ResourceList.Location = new Point(25, 25);
+                ResourceList.Size = new Size(230, 30);
+                ResourceList.DropDownStyle = ComboBoxStyle.DropDownList;
+
+                ResourceList.Items.AddRange(new string[]
+                {
+                    "Brick", "Wood", "Sheep", "Wheat", "Ore"
+                });
+
+                ResourceList.SelectedIndex = 0;
+                ResourceSelection.Controls.Add(ResourceList);
+
+                Button ConfirmButton = new Button();
+                ConfirmButton.Text = "Confirm";
+                ConfirmButton.Location = new Point(75, 75);
+                ConfirmButton.Size = new Size(130, 40);
+                ConfirmButton.DialogResult = DialogResult.OK;
+                ResourceSelection.Controls.Add(ConfirmButton);
+
+                if(ResourceSelection.ShowDialog() == DialogResult.OK)
+                {
+                    return ResourceList.Text;
+                }
+
+                return "";
+            }
+        }
         private void PlayDevelopmentCardButton_Click(object? sender, EventArgs e)
         {
             Player currentPlayer = gameManager.Players[gameManager.CurrentPlayerIndex];
@@ -242,15 +279,39 @@ namespace catan
                 MessageBox.Show("Please select a development Card");
                 return;
             }
-            if(gameManager.PlayDevelopmentCard(currentPlayer,selectedCard) == true)
+            if (gameManager.PlayDevelopmentCard(currentPlayer, selectedCard) == true)
             {
                 MessageBox.Show(selectedCard.Name + "Played");
+                if (selectedCard.Name == "Year of plenty")
+                {
+                    while (gameManager.FreeResourcesRemaining > 0)
+                    {
+                        string rescourse = SelectResource();
+                        if (rescourse != "")
+                        {
+                            gameManager.ClaimFreeResources(currentPlayer, rescourse);
+                        }
+                    }
+
+                }
+                if(selectedCard.Name == "Monopoly")
+                {
+                    while(gameManager.WaitingForMonopoly == true)
+                    {
+                        string resource = SelectResource();
+                        if(resource != "")
+                        {
+                            gameManager.ClaimMonopoly(currentPlayer, resource);
+                        }
+                    }
+                }
                 RefreshDevelopmentCards();
                 this.Invalidate();
             }
             else
             {
                 MessageBox.Show("Unable to play Development Card");
+            }
             }
         }
         private void RefreshDevelopmentCards()
@@ -300,6 +361,12 @@ namespace catan
             gameManager.WaitingForTheif = false;
             gameManager.Theif = new Theif (gameManager.Board);
             gameManager.GameOver = false;
+
+            gameManager.DevelopmentDeck = new DevelopmentCardDeck();
+            gameManager.HasPlayedDevelopmentCard = false;
+            gameManager.FreeRoadsRemaining = 0;
+            gameManager.FreeResourcesRemaining = 0;
+            gameManager.WaitingForMonopoly = false;
             gameManager.LargestArmyPlayerIndex = -1;
             gameManager.KnightsPlayed = new int[gameManager.Players.Count];
 
