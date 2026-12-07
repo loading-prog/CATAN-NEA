@@ -836,9 +836,9 @@ namespace catan
 
                 g.DrawString(gameManager.Players[i].Brick.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55, CardY + 15);
                 g.DrawString(gameManager.Players[i].Wood.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap), CardY + 15);
-                g.DrawString(gameManager.Players[i].Sheep.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap) * 2, CardY + 15);
-                g.DrawString(gameManager.Players[i].Wheat.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap) * 3, CardY + 15);
-                g.DrawString(gameManager.Players[i].Ore.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap) * 4, CardY + 15);
+                g.DrawString(gameManager.Players[i].Wheat.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap) * 2, CardY + 15);
+                g.DrawString(gameManager.Players[i].Ore.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap) * 3, CardY + 15);
+                g.DrawString(gameManager.Players[i].Sheep.ToString(), ResourceFont, Brushes.SaddleBrown, Panelx + 55 + (CardWidth + CardGap) * 4, CardY + 15);
             }
             if (gameManager.Board == null) return;
 

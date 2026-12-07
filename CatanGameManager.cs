@@ -65,7 +65,7 @@ namespace catan
         
             if(SetupPlacementNumber == 1 || SetupPlacementNumber == 4)
             {
-                CurrentPlayerIndex = 1;
+                 CurrentPlayerIndex = 1;
             }
         
             if(SetupPlacementNumber == 2 || SetupPlacementNumber == 3)
@@ -75,6 +75,10 @@ namespace catan
         } 
         public void NextTurn()
         {
+            if(GameOver == true)
+            {
+                return;
+            }
             if(GameMode == "Catan" && GamePhase == "Setup")
             {
                    return;
@@ -188,6 +192,10 @@ namespace catan
         }
         public bool PlaceSettlement(Player player, BuildingPoint point)
         {
+            if(GameOver == true)
+            {
+                return false;                                                  
+            }
             if (CanPlaceSettlement(point) == false)
             {
                 return false;
@@ -301,6 +309,10 @@ namespace catan
 
         public bool BuildRoad(Player player, Edge edgeClicked)
         {
+            if(GameOver == true)
+            {
+                return false;
+            }
             if(CanPlaceRoad(player,edgeClicked) == false)
                {
                    return false;
@@ -323,6 +335,10 @@ namespace catan
         }
         public bool UpgradeCity(Player player, BuildingPoint point)
         {
+            if (GameOver == true)
+            {
+                return false;
+            } 
             if(point.Owner != player)
             {
                 return false;
