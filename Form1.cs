@@ -239,7 +239,7 @@ namespace catan
             using (Form ResourceSelection = new Form())
             {
                 ResourceSelection.Text = "Select resource";
-                ResourceSelection.Size = new Size(300, 20);
+                ResourceSelection.Size = new Size(300, 200);
                 ResourceSelection.StartPosition = FormStartPosition.CenterParent;
 
                 ComboBox ResourceList = new ComboBox();
@@ -282,7 +282,7 @@ namespace catan
             if (gameManager.PlayDevelopmentCard(currentPlayer, selectedCard) == true)
             {
                 MessageBox.Show(selectedCard.Name + "Played");
-                if (selectedCard.Name == "Year of plenty")
+                if (selectedCard.Name == "Year of Plenty")
                 {
                     while (gameManager.FreeResourcesRemaining > 0)
                     {
@@ -311,7 +311,6 @@ namespace catan
             else
             {
                 MessageBox.Show("Unable to play Development Card");
-            }
             }
         }
         private void RefreshDevelopmentCards()
