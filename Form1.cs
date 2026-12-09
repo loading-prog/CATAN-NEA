@@ -437,7 +437,7 @@ namespace catan
                 foreach (Edge edge in gameManager.Board.Edges)
                 {
                     Point a = edge.Point1.Position;
-                    Point b = edge.Point2.Position;
+                    Point b = edge.Point2.Position;  
 
                     double dx = b.X - a.X;
                     double dy = b.Y - a.Y;

@@ -196,6 +196,10 @@ namespace catan
             {
                 return false;                                                  
             }
+            if (player != Players[CurrentPlayerIndex])
+            {
+                return false;
+            }
             if (CanPlaceSettlement(point) == false)
             {
                 return false;
@@ -313,7 +317,11 @@ namespace catan
             {
                 return false;
             }
-            if(CanPlaceRoad(player,edgeClicked) == false)
+            if (player != Players[CurrentPlayerIndex])
+            {
+                return false;
+            }
+            if (CanPlaceRoad(player,edgeClicked) == false)
                {
                    return false;
                }
@@ -338,7 +346,11 @@ namespace catan
             if (GameOver == true)
             {
                 return false;
-            } 
+            }
+            if (player != Players[CurrentPlayerIndex])
+            {
+                return false;
+            }
             if(point.Owner != player)
             {
                 return false;
@@ -361,6 +373,10 @@ namespace catan
 
         public bool CanPlayDevelopmentCard(Player player,DevelopmentCard card)
         {
+            if (GameOver ==  true)
+            {
+                return false; 
+            }
             if (GamePhase != "Normal")
             {
                 return false;
@@ -514,6 +530,10 @@ namespace catan
         }
         public bool BuyDevelopmentCard(Player player)
         {
+            if( GameOver == true)
+            {
+                return false; 
+            }
             if (GamePhase != "Normal")
             {
                 return false;
