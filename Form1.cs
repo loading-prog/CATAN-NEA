@@ -17,6 +17,7 @@ namespace catan
 {
     public partial class Form1 : Form
     {
+        //This is here to state that The commit shall be worked.
         private System.Windows.Forms.Timer updateTimer;
         public int hexesToDraw = 0;
         public int maxHexes = 0;
