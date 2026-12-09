@@ -17,6 +17,83 @@ namespace catan
 {
     public partial class Form1 : Form
     {
+
+        private void TestDevelopmentCards()
+        {
+            // automatically complete the setup phase
+            MessageBox.Show("GamePhase: "+ gameManager.GamePhase);
+            while(gameManager.GamePhase == "setup")
+            {
+                Player player = gameManager.Players[gameManager.CurrentPlayerIndex];
+                bool placed = false;
+
+
+                int settlements = 0;
+                int roads = 0;
+                foreach (BuildingPoint point in gameManager.Board.BuildingPoints)
+                {
+                    if (point.Owner != null)
+                    {
+                        settlements++;
+                    }
+
+                }
+                foreach (Edge edge in gameManager.Board.Edges)
+                {
+                    if (edge.RoadOwner != null)
+                    {
+                        roads++;
+                    }
+
+                }
+                MessageBox.Show("Settlements: " + settlements + "\nRoads: " + roads + "\nPhase:" + gameManager.GamePhase);
+                foreach (BuildingPoint point in gameManager.Board.BuildingPoints)
+                {
+                    if (gameManager.PlaceSetupSettlement(player, point))
+                    {
+                        foreach(Edge edge in point.Edges)
+                        {
+                            if (gameManager.CanPlaceSetupRoad(player, edge))
+                            {
+                                placed = true;
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                }
+                if (placed == false)
+                {
+                    MessageBox.Show("Test Setup Failed");
+                    return;
+                }
+            }
+            foreach(Player player in gameManager.Players)
+            {
+                player.Brick = 20;
+                player.Wood = 20;
+                player.Sheep = 20;
+                player.Wheat = 20;
+                player.Ore = 20;
+            }
+            Player testplayer = gameManager.Players[0];
+            gameManager.CurrentPlayerIndex = 0;
+            gameManager.HasRolledDice = true;
+            gameManager.KnightsPlayed[0] = 2;
+            testplayer.DevelopmentCards.Add(new DevelopmentCard("knight", "knight", 0));
+            testplayer.DevelopmentCards.Add(new DevelopmentCard("Road Building", "Progress", 0));
+            testplayer.DevelopmentCards.Add(new DevelopmentCard("Year of Plenty", "Progress", 0));
+            testplayer.DevelopmentCards.Add(new DevelopmentCard("Monopoly", "Progress", 0));
+
+            RefreshDevelopmentCards();
+            this.Invalidate();
+
+            MessageBox.Show("Development Car test Ready");
+        }
+             
+
+
+
         //This is here to state that The commit shall be worked.
         private System.Windows.Forms.Timer updateTimer;
         public int hexesToDraw = 0;
@@ -86,6 +163,7 @@ namespace catan
             
 
 
+
             /*// Testing whether BuildingPoint And Edges can locate Neighbour and validate Placement
             BuildingPoint testPoint = gameManager.Board.BuildingPoints[0];
             Player testPlayer = gameManager.Players[0];
@@ -114,6 +192,8 @@ namespace catan
 
             MessageBox.Show("First Settlement Placed: " + firstPlacement + "\nFirst Point Owner correct: " + (testPoint.Owner == testPlayer) + "\nFirst Point Type: " + testPoint.BuildingType + "\nNeighbour Placement Allowed: " + neighbourPlacement);
 
+
+
             //testing if OccupiedPoints & OccupiedEdges work.
             int OccupiedPoints = 0;
             int OccupiedEdges = 0;
@@ -138,8 +218,13 @@ namespace catan
             }
             MessageBox.Show("Occupied Points: " + OccupiedPoints + "\n Occupied Edges: " + OccupiedEdges);
 
+
+
             //Testing BuidlingPoints & if it finds all intersections
             MessageBox.Show("Building locations found: " + gameManager.Board.BuildingPoints.Count); //= Success / Expected Outcome
+
+
+
 
             //Testing if the Turn System works
             string TurnTest = "";
@@ -150,6 +235,8 @@ namespace catan
             }
             TurnTest += gameManager.Players[gameManager.CurrentPlayerIndex].Username;
             MessageBox.Show(TurnTest); // = Success / Expected Outcome
+
+
 
             //Testing If Tile.FindNeighours actually works
 
@@ -180,9 +267,12 @@ namespace catan
 
             maxHexes = gameManager.Board.Tiles.Count;
             InitialiseButtons();
+            TestDevelopmentCards();
         }
         public void InitialiseButtons()
         {
+            
+
             MenuButton = new Button();
             MenuButton.Location = new Point(10, 10);
             MenuButton.Size = new Size(75, 75);
@@ -307,6 +397,10 @@ namespace catan
                     }
                 }
                 RefreshDevelopmentCards();
+                if (gameManager.CheckWin(currentPlayer) == true)
+                {
+                    MessageBox.Show(currentPlayer.Username + "Wins!");
+                }
                 this.Invalidate();
             }
             else
@@ -437,7 +531,7 @@ namespace catan
                 foreach (Edge edge in gameManager.Board.Edges)
                 {
                     Point a = edge.Point1.Position;
-                    Point b = edge.Point2.Position;
+                    Point b = edge.Point2.Position;  
 
                     double dx = b.X - a.X;
                     double dy = b.Y - a.Y;

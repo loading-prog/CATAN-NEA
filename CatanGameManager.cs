@@ -153,6 +153,35 @@ namespace catan
             {
                 return false;
             }
+            if(SetupPlacementNumber >= Players.Count)
+            {
+                foreach( Tile tile in Board.Tiles)
+                {
+                    if (tile.Corners.Contains(point))
+                    {
+                        if (tile.Type == "brick")
+                        {
+                            player.AddResource("brick",1);
+                        }
+                        if (tile.Type == "tree")
+                        {
+                            player.AddResource("wood", 1);
+                        }
+                        if (tile.Type == "sheep")
+                        {
+                            player.AddResource("sheep", 1);
+                        }
+                        if (tile.Type == "wheat")
+                        {
+                            player.AddResource("wheat", 1);
+                        }
+                        if (tile.Type == "ore")
+                        {
+                            player.AddResource("ore", 1);
+                        }
+                    }
+                }
+            }
             LastPlacedSettlement = point;
             WaitingForRoad = true;
 
@@ -196,9 +225,22 @@ namespace catan
             {
                 return false;                                                  
             }
-            if (CanPlaceSettlement(point) == false)
+            if (player != Players[CurrentPlayerIndex])
             {
                 return false;
+            }
+            if (CanPlaceSettlement(point) == false)
+            {
+
+                return false;
+            }
+            if (GameMode == "Catan" && GamePhase == "Normal" && HasRolledDice == false)
+            {
+                return false;
+            }
+            if (FreeResourcesRemaining > 0 || WaitingForMonopoly == true)
+            {
+                return false;    
             }
             if(GamePhase == "Normal")
             {
@@ -313,13 +355,25 @@ namespace catan
             {
                 return false;
             }
-            if(CanPlaceRoad(player,edgeClicked) == false)
+            if (player != Players[CurrentPlayerIndex])
+            {
+                return false;
+            }
+            if (CanPlaceRoad(player,edgeClicked) == false)
                {
                    return false;
                }
             if (FreeRoadsRemaining > 0)
             {
                 FreeRoadsRemaining--;
+            }
+            if (GameMode == "Catan" && GamePhase == "Normal" && HasRolledDice == false)
+            {
+                return false;
+            }
+            if (FreeResourcesRemaining > 0 || WaitingForMonopoly == true)
+            {
+                return false;
             }
             else
             {
@@ -338,7 +392,11 @@ namespace catan
             if (GameOver == true)
             {
                 return false;
-            } 
+            }
+            if (player != Players[CurrentPlayerIndex])
+            {
+                return false;
+            }
             if(point.Owner != player)
             {
                 return false;
@@ -348,6 +406,14 @@ namespace catan
                 return false;
             }
             if(player.Ore < 3 || player.Wheat < 2)
+            {
+                return false;
+            }
+            if (GameMode == "Catan" && GamePhase == "Normal" && HasRolledDice == false)
+            {
+                return false;
+            }
+            if (FreeResourcesRemaining > 0 || WaitingForMonopoly == true)
             {
                 return false;
             }
@@ -361,6 +427,10 @@ namespace catan
 
         public bool CanPlayDevelopmentCard(Player player,DevelopmentCard card)
         {
+            if (GameOver ==  true)
+            {
+                return false; 
+            }
             if (GamePhase != "Normal")
             {
                 return false;
@@ -514,6 +584,10 @@ namespace catan
         }
         public bool BuyDevelopmentCard(Player player)
         {
+            if( GameOver == true)
+            {
+                return false; 
+            }
             if (GamePhase != "Normal")
             {
                 return false;
