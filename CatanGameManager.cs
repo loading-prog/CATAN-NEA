@@ -226,6 +226,15 @@ namespace catan
                 return false;                                                  
             }
             if (player != Players[CurrentPlayerIndex])
+
+            {
+                return false;
+            }
+            if ( WaitingForTheif == true)
+            {
+                return false;
+            }
+            if (CanPlaceSettlement(point) == false)
             {
                 return false;
             }
@@ -359,6 +368,11 @@ namespace catan
             {
                 return false;
             }
+            if ( WaitingForTheif == true)
+            {
+                return false;
+            }
+
             if (CanPlaceRoad(player,edgeClicked) == false)
                {
                    return false;
@@ -397,6 +411,12 @@ namespace catan
             {
                 return false;
             }
+
+            if ( WaitingForTheif == true)
+            {
+                return false;
+            }
+
             if(point.Owner != player)
             {
                 return false;
