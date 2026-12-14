@@ -22,7 +22,7 @@ namespace catan
         {
             // automatically complete the setup phase
             MessageBox.Show("GamePhase: "+ gameManager.GamePhase);
-            while(gameManager.GamePhase == "setup")
+            while(gameManager.GamePhase == "Setup")
             {
                 Player player = gameManager.Players[gameManager.CurrentPlayerIndex];
                 bool placed = false;
@@ -53,7 +53,7 @@ namespace catan
                     {
                         foreach(Edge edge in point.Edges)
                         {
-                            if (gameManager.CanPlaceSetupRoad(player, edge))
+                            if (gameManager.PlaceSetupRoad(player, edge))
                             {
                                 placed = true;
                                 break;
@@ -80,7 +80,7 @@ namespace catan
             gameManager.CurrentPlayerIndex = 0;
             gameManager.HasRolledDice = true;
             gameManager.KnightsPlayed[0] = 2;
-            testplayer.DevelopmentCards.Add(new DevelopmentCard("knight", "knight", 0));
+            testplayer.DevelopmentCards.Add(new DevelopmentCard("Knight", "Knight", 0));
             testplayer.DevelopmentCards.Add(new DevelopmentCard("Road Building", "Progress", 0));
             testplayer.DevelopmentCards.Add(new DevelopmentCard("Year of Plenty", "Progress", 0));
             testplayer.DevelopmentCards.Add(new DevelopmentCard("Monopoly", "Progress", 0));
@@ -88,7 +88,7 @@ namespace catan
             RefreshDevelopmentCards();
             this.Invalidate();
 
-            MessageBox.Show("Development Car test Ready");
+            MessageBox.Show("Development Card test Ready");
         }
              
 

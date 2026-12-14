@@ -161,23 +161,23 @@ namespace catan
                     {
                         if (tile.Type == "brick")
                         {
-                            player.AddResource("brick",1);
+                            player.AddResource("Brick",1);
                         }
                         if (tile.Type == "tree")
                         {
-                            player.AddResource("wood", 1);
+                            player.AddResource("Wood", 1);
                         }
                         if (tile.Type == "sheep")
                         {
-                            player.AddResource("sheep", 1);
+                            player.AddResource("Sheep", 1);
                         }
                         if (tile.Type == "wheat")
                         {
-                            player.AddResource("wheat", 1);
+                            player.AddResource("Wheat", 1);
                         }
-                        if (tile.Type == "ore")
+                        if (tile.Type == "rock")
                         {
-                            player.AddResource("ore", 1);
+                            player.AddResource("Ore", 1);
                         }
                     }
                 }
@@ -236,11 +236,6 @@ namespace catan
             }
             if (CanPlaceSettlement(point) == false)
             {
-                return false;
-            }
-            if (CanPlaceSettlement(point) == false)
-            {
-
                 return false;
             }
             if (GameMode == "Catan" && GamePhase == "Normal" && HasRolledDice == false)
@@ -377,10 +372,6 @@ namespace catan
                {
                    return false;
                }
-            if (FreeRoadsRemaining > 0)
-            {
-                FreeRoadsRemaining--;
-            }
             if (GameMode == "Catan" && GamePhase == "Normal" && HasRolledDice == false)
             {
                 return false;
@@ -388,6 +379,10 @@ namespace catan
             if (FreeResourcesRemaining > 0 || WaitingForMonopoly == true)
             {
                 return false;
+            }
+            if (FreeRoadsRemaining > 0)
+            {
+                FreeRoadsRemaining--;
             }
             else
             {
