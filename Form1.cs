@@ -18,10 +18,14 @@ namespace catan
     public partial class Form1 : Form
     {
 
+
+        //CHEAT CODE. - 20 resources to all. Auto placed settlements. - Player 1 / Dave = Has 1 of every Development card already. - Easy to test wether each work independently and when added.
+
         private void TestDevelopmentCards()
         {
             // automatically complete the setup phase
-            MessageBox.Show("GamePhase: "+ gameManager.GamePhase);
+            //MessageBox.Show("GamePhase: "+ gameManager.GamePhase);
+            Random random = new Random();
             while(gameManager.GamePhase == "Setup")
             {
                 Player player = gameManager.Players[gameManager.CurrentPlayerIndex];
@@ -46,12 +50,19 @@ namespace catan
                     }
 
                 }
-                MessageBox.Show("Settlements: " + settlements + "\nRoads: " + roads + "\nPhase:" + gameManager.GamePhase);
-                foreach (BuildingPoint point in gameManager.Board.BuildingPoints)
+                //MessageBox.Show("Settlements: " + settlements + "\nRoads: " + roads + "\nPhase:" + gameManager.GamePhase);
+                //GEN 1 - Just place them (Fixed point) =   foreach (BuildingPoint point in gameManager.Board.BuildingPoints) 
+                //GEN 2 - Randomise Place them = foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderBy(p => random.Next())) 
+                
+                //Gen 3 - Randomly place them. Keep them tight to the centre. away from edges. Place where a settlement touches the MOST tiles.
+                foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderByDescending( p=> gameManager.Board.Tiles.Count(t => t.Corners.Contains(p))).ThenBy(p => random.Next()))
                 {
                     if (gameManager.PlaceSetupSettlement(player, point))
                     {
-                        foreach(Edge edge in point.Edges)
+                        //gen 1 - Place them. (Fixed Point) = foreach(Edge edge in point.Edges)
+
+                        //Gen 2 - Place the roads on any vertice Randomy.
+                        foreach (Edge edge in point.Edges.OrderBy(p => random.Next()))
                         {
                             if (gameManager.PlaceSetupRoad(player, edge))
                             {
