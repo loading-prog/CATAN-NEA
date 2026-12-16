@@ -53,30 +53,27 @@ namespace catan
                 //MessageBox.Show("Settlements: " + settlements + "\nRoads: " + roads + "\nPhase:" + gameManager.GamePhase);
                 //GEN 1 - Just place them (Fixed point) =   foreach (BuildingPoint point in gameManager.Board.BuildingPoints) 
                 //GEN 2 - Randomise Place them = foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderBy(p => random.Next())) 
-
+                //Gen 3 - Randomly place them. Keep them tight to the centre. away from edges. Place where a settlement touches the MOST tiles.
+                //foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p))).ThenBy(p => random.Next()))
 
                 //Development of GEN 4 - randomly place. Place as tight to the centre. Away from edges. Settlements touch the most tiles. Aims for a high probabilty tile - 6/8
+                foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p))).ThenBy(j => Gameboard.Probabilty.Contains("8")).ThenBy(j => Gameboard.Probabilty.Contains("8")).ThenBy(p => random.Next()))
 
-                //foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p))).ThenBy(j => Gameboard.Probabilty = "6","8"). ThenBy(p => random.Next()))
-                //foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p))).ThenBy(j => Gameboard.Probabilty.Contains("6", "8")).ThenBy(p => random.Next()))
-
-                        //Gen 3 - Randomly place them. Keep them tight to the centre. away from edges. Place where a settlement touches the MOST tiles.
-                        foreach (BuildingPoint point in gameManager.Board.BuildingPoints.OrderByDescending( p=> gameManager.Board.Tiles.Count(t => t.Corners.Contains(p))).ThenBy(p => random.Next()))
                 {
                     if (gameManager.PlaceSetupSettlement(player, point))
-                    {
-                        //gen 1 - Place them. (Fixed Point) = foreach(Edge edge in point.Edges)
+                {
+                    //gen 1 - Place them. (Fixed Point) = foreach(Edge edge in point.Edges)
 
-                        //Gen 2 - Place the roads on any vertice Randomy.
-                        foreach (Edge edge in point.Edges.OrderBy(p => random.Next()))
+                    //Gen 2 - Place the roads on any vertice Randomy.
+                    foreach (Edge edge in point.Edges.OrderBy(p => random.Next()))
+                    {
+                        if (gameManager.PlaceSetupRoad(player, edge))
                         {
-                            if (gameManager.PlaceSetupRoad(player, edge))
-                            {
-                                placed = true;
-                                break;
-                            }
+                            placed = true;
+                            break;
                         }
-                        break;
+                    }
+                    break;
                     }
                 }
                 if (placed == false)
