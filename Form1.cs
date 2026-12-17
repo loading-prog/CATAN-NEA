@@ -17,7 +17,7 @@ namespace catan
 {
     public partial class Form1 : Form
     {
-
+        //if you see this you have the latest versiom - 17.12.2026 - 15:08
 
         //CHEAT CODE. - 20 resources to all. Auto placed settlements. - Player 1 / Dave = Has 1 of every Development card already. - Easy to test wether each work independently and when added.
 
