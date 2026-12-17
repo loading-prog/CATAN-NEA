@@ -76,19 +76,19 @@ namespace catan
                         .ThenByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p) && t.Probability == "6" || t.Probability == "8"))
                         .ThenBy(pjc => random.Next()))
 
-                        /*record of success:
-                            5/6
-                            6/6
-                            3/6
-                            5/6
-                            3/6
-                            4/6
-                            5/6
-                            3/6
-                            3/6
-                            5/6
-                            4/6
-                         */
+                /*record of success:
+                    5/6     4/6     
+                    6/6     5/6     
+                    3/6     4/6     
+                    5/6     6/6     
+                    3/6     4/6 
+                    4/6     4/6
+                    5/6     4/6   
+                    3/6     4/6
+                    3/6     4/6
+                    5/6     4/6
+
+                 */
 
                 {
                     if (gameManager.PlaceSetupSettlement(player, point))
