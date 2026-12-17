@@ -26,7 +26,7 @@ namespace catan
             // automatically complete the setup phase
             //MessageBox.Show("GamePhase: "+ gameManager.GamePhase);
             Random random = new Random();
-            while(gameManager.GamePhase == "Setup")
+            while (gameManager.GamePhase == "Setup")
             {
                 Player player = gameManager.Players[gameManager.CurrentPlayerIndex];
                 bool placed = false;
@@ -113,7 +113,7 @@ namespace catan
                     return;
                 }
             }
-            foreach(Player player in gameManager.Players)
+            foreach (Player player in gameManager.Players)
             {
                 player.Brick = 20;
                 player.Wood = 20;
@@ -125,15 +125,15 @@ namespace catan
             gameManager.CurrentPlayerIndex = 0;
             gameManager.HasRolledDice = true;
             gameManager.KnightsPlayed[0] = 2;
-            testplayer.DevelopmentCards.Add(new DevelopmentCard("Knight", "Knight", 0));
-            testplayer.DevelopmentCards.Add(new DevelopmentCard("Road Building", "Progress", 0));
-            testplayer.DevelopmentCards.Add(new DevelopmentCard("Year of Plenty", "Progress", 0));
-            testplayer.DevelopmentCards.Add(new DevelopmentCard("Monopoly", "Progress", 0));
+            testplayer.DevelopmentCards.Add (new DevelopmentCard("Knight", "Knight", 0));
+            testplayer.DevelopmentCards.Add (new DevelopmentCard("Road Building", "Progress", 0));
+            testplayer.DevelopmentCards.Add (new DevelopmentCard("Year of Plenty", "Progress", 0));
+            testplayer.DevelopmentCards.Add (new DevelopmentCard("Monopoly", "Progress", 0));
 
             RefreshDevelopmentCards();
             this.Invalidate();
 
-            MessageBox.Show("Development Card test Ready");
+            MessageBox.Show ("Development Card test Ready");
         }
              
 
@@ -169,19 +169,45 @@ namespace catan
         Image WheatImage;
         Image SheepImage;
         Image OreImage;
+        Image KnightImage;
+        Image MonopolyImage;
+        Image RoadBuildingImage;
+        Image YearOfPlentyImage;
+        Image ChapelImage;
+        Image LibraryImage;
+        Image MarketImage;
+        Image GreatHallImage;
+        Image UniImage;
+        Image DevCardShieldImage;
+
+
         private Edge? hoveredEdge = null;
         private BuildingPoint? hoveredPoint = null;
-        public Form1(bool isLoading)
+        public Form1 (bool isLoading)
         {
             InitializeComponent();
             this.DoubleBuffered = true;
             
+            //resources
             BrickImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Brick.PNG"));
             WoodImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Wood.PNG"));
             SheepImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Sheep.PNG"));
             WheatImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Wheat.PNG"));
             OreImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Ore.PNG"));
-            
+
+            //DevCards
+            KnightImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Knight.png"));
+            MonopolyImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Monopoly.png"));
+            RoadBuildingImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "RoadBuilding.png"));
+            YearOfPlentyImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "YearOfPlenty.png"));
+            ChapelImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Chapel.png"));
+            LibraryImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Library.png"));
+            MarketImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Market.png"));
+            GreatHallImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "GreatHall.png"));
+            UniImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Uni.png"));
+            DevCardShieldImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "DevCardShield.png"));
+
+
             this.Paint += form1_paint;
             this.MouseClick += Form1_Click;
             this.MouseMove += Form1_MouseMove;
@@ -383,13 +409,13 @@ namespace catan
                 ResourceList.Size = new Size(230, 30);
                 ResourceList.DropDownStyle = ComboBoxStyle.DropDownList;
 
-                ResourceList.Items.AddRange(new string[]
+                ResourceList.Items.AddRange (new string[]
                 {
                     "Brick", "Wood", "Sheep", "Wheat", "Ore"
                 });
 
                 ResourceList.SelectedIndex = 0;
-                ResourceSelection.Controls.Add(ResourceList);
+                ResourceSelection.Controls.Add (ResourceList);
 
                 Button ConfirmButton = new Button();
                 ConfirmButton.Text = "Confirm";
@@ -412,12 +438,12 @@ namespace catan
             DevelopmentCard? selectedCard = DevelopmentCardList.SelectedItem as DevelopmentCard;
             if (selectedCard == null)
             {
-                MessageBox.Show("Please select a development Card");
+                MessageBox.Show ("Please select a development Card");
                 return;
             }
             if (gameManager.PlayDevelopmentCard(currentPlayer, selectedCard) == true)
             {
-                MessageBox.Show(selectedCard.Name + "Played");
+                MessageBox.Show (selectedCard.Name + "Played");
                 if (selectedCard.Name == "Year of Plenty")
                 {
                     while (gameManager.FreeResourcesRemaining > 0)
@@ -430,12 +456,12 @@ namespace catan
                     }
 
                 }
-                if(selectedCard.Name == "Monopoly")
+                if (selectedCard.Name == "Monopoly")
                 {
-                    while(gameManager.WaitingForMonopoly == true)
+                    while (gameManager.WaitingForMonopoly == true)
                     {
                         string resource = SelectResource();
-                        if(resource != "")
+                        if (resource != "")
                         {
                             gameManager.ClaimMonopoly(currentPlayer, resource);
                         }
@@ -444,14 +470,62 @@ namespace catan
                 RefreshDevelopmentCards();
                 if (gameManager.CheckWin(currentPlayer) == true)
                 {
-                    MessageBox.Show(currentPlayer.Username + "Wins!");
+                    MessageBox.Show (currentPlayer.Username + "Wins!");
                 }
                 this.Invalidate();
             }
             else
             {
-                MessageBox.Show("Unable to play Development Card");
+                MessageBox.Show ("Unable to play Development Card");
             }
+        }
+        private Image GetDevelopmentCardImage(DevelopmentCard card)
+        {
+            if(card.Name == "Knight")
+            {
+                return KnightImage;
+            }
+            if (card.Name == "Monopoly")
+            {
+                return MonopolyImage;
+            }
+            if (card.Name == "Road Building")
+            {
+                return RoadBuildingImage;
+            }
+            if (card.Name == "Year of Plenty")
+            {
+                return YearOfPlentyImage;
+            }
+            if (card.Name == "Chapel")
+            {
+                return ChapelImage;
+            }
+            if(card.Name == "Library")
+            {
+                return LibraryImage;
+            }
+            if(card.Name == "Market")
+            {
+                return MarketImage;
+            }
+            if(card.Name == "GreatHall")
+            {
+                return GreatHallImage;
+            }
+            if(card.Name == "Uni")
+            {
+                return UniImage;
+            }
+            if(card.Name == "DevCardShield")
+            {
+                return DevCardShieldImage;
+            }
+            LibraryImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Library.png"));
+            MarketImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Market.png"));
+            GreatHallImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "GreatHall.png"));
+            UniImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Uni.png"));
+            DevCardShieldImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "DevCardShield.png"));
         }
         private void RefreshDevelopmentCards()
         {
@@ -459,25 +533,25 @@ namespace catan
             DevelopmentCardList.Items.Clear();
             foreach (DevelopmentCard card in currentPlayer.DevelopmentCards)
             {
-                DevelopmentCardList.Items.Add(card);
+                DevelopmentCardList.Items.Add (card);
             }
         }
         private void BuyDevelopmentCardButton_Click(object? sender, EventArgs e)
         {
             Player currentPlayer = gameManager.Players[gameManager.CurrentPlayerIndex];
-            if(gameManager.BuyDevelopmentCard(currentPlayer) == true)
+            if (gameManager.BuyDevelopmentCard(currentPlayer) == true)
             {
-                MessageBox.Show("Development Card Purchased");
+                MessageBox.Show ("Development Card Purchased");
                 RefreshDevelopmentCards();
-                if(gameManager.CheckWin(currentPlayer) == true)
+                if (gameManager.CheckWin(currentPlayer) == true)
                 {
-                    MessageBox.Show(currentPlayer.Username + "Wins!");
+                    MessageBox.Show (currentPlayer.Username + "Wins!");
                 }
                 this.Invalidate();
             }
             else
             {
-                MessageBox.Show("Unable to Purchase Development Card");
+                MessageBox.Show ("Unable to Purchase Development Card");
             }
         }
         private void ResetButton_Click(object? sender, EventArgs e)
@@ -680,14 +754,14 @@ namespace catan
                             
                                     string stolenResource = gameManager.Theif.StealResource(victim, currentPlayer);
                             
-                                    MessageBox.Show("You stole " + stolenResource + " from " + victim.Username + "!"+ "\n\n" + victim.Username + ": " + victimCardsBefore + " → " + victim.GetTotalResources() + " cards" + "\n" + currentPlayer.Username + ": " + currentPlayerCardsBefore + " → " + currentPlayer.GetTotalResources() + " cards","Resource Stolen!");
+                                    MessageBox.Show ("You stole " + stolenResource + " from " + victim.Username + "!"+ "\n\n" + victim.Username + ": " + victimCardsBefore + " → " + victim.GetTotalResources() + " cards" + "\n" + currentPlayer.Username + ": " + currentPlayerCardsBefore + " → " + currentPlayer.GetTotalResources() + " cards","Resource Stolen!");
                                     gameManager.FinishTheif();
                                 }
                             }
                         }
                         else
                         {
-                            MessageBox.Show("Choose a different tile");
+                            MessageBox.Show ("Choose a different tile");
                         }
                         return;
                     }
@@ -708,24 +782,24 @@ namespace catan
                     bool placed = false;
                     if (gameManager.GameMode == "Catan" && gameManager.GamePhase == "Setup")
                     {
-                        placed = gameManager.PlaceSetupSettlement(currentPlayer, point);
+                        placed = gameManager.PlaceSetupSettlement (currentPlayer, point);
                     }
                     else
                     {
                         if(gameManager.GameMode == "Catan" && gameManager.GamePhase == "Normal" && gameManager.HasRolledDice == false)
                         {
-                            MessageBox.Show("You must roll the dice before building");
+                            MessageBox.Show ("You must roll the dice before building");
                             return;
                         }
                         else
                         {
                             if (point.Owner == currentPlayer && point.BuildingType == "Settlement")
                             {
-                                placed = gameManager.UpgradeCity(currentPlayer, point);
+                                placed = gameManager.UpgradeCity (currentPlayer, point);
                             }
                             else if (point.Owner == null)
                             {
-                                placed = gameManager.PlaceSettlement(currentPlayer, point);
+                                placed = gameManager.PlaceSettlement (currentPlayer, point);
                             }
                         }
                     }
@@ -733,9 +807,9 @@ namespace catan
                     if (placed == true)
                     {
                         this.Invalidate();
-                        if(gameManager.GamePhase == "Normal" && gameManager.CheckWin(currentPlayer) == true)
+                        if (gameManager.GamePhase == "Normal" && gameManager.CheckWin (currentPlayer) == true)
                         {
-                            MessageBox.Show(currentPlayer.Username + " has won the game with " + currentPlayer.TotalVictoryPoints + " Victory Points!", "Game Over!");
+                            MessageBox.Show (currentPlayer.Username + " has won the game with " + currentPlayer.TotalVictoryPoints + " Victory Points!", "Game Over!");
                         }
                     }
                     break;
