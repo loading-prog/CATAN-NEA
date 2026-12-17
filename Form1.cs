@@ -73,7 +73,7 @@ namespace catan
                 foreach (BuildingPoint point in gameManager.Board.BuildingPoints
                         .OrderByDescending(p => gameManager.Board.Tiles
                         .Count(t => t.Corners.Contains(p) && t.Type != "desert"))
-                        .ThenByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p) && t.Probability == "6" || t.Probability == "8"))
+                        .ThenByDescending(p => gameManager.Board.Tiles.Count(t => t.Corners.Contains(p) && (t.Probability == "6" || t.Probability == "8")))
                         .ThenBy(pjc => random.Next()))
 
                         /*record of success:
