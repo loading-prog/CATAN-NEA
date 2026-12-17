@@ -198,14 +198,14 @@ namespace catan
             //DevCards
             KnightImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Knight.png"));
             MonopolyImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Monopoly.png"));
-            RoadBuildingImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "RoadBuilding.png"));
-            YearOfPlentyImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "YearOfPlenty.png"));
+            RoadBuildingImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Road Buidling.png"));
+            YearOfPlentyImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Year Of Plenty.png"));
             ChapelImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Chapel.png"));
             LibraryImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Library.png"));
             MarketImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Market.png"));
-            GreatHallImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "GreatHall.png"));
+            GreatHallImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "The Great Hall.png"));
             UniImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Uni.png"));
-            DevCardShieldImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "DevCardShield.png"));
+            DevCardShieldImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Dev Card Shield.png"));
 
 
             this.Paint += form1_paint;
@@ -380,6 +380,9 @@ namespace catan
             this.Controls.Add(BuyDevelopmentCardButton);
 
             DevelopmentCardList = new ListBox();
+            DevelopmentCardList.DrawMode = DrawMode.OwnerDrawFixed;
+            DevelopmentCardList.ItemHeight = 100;
+            DevelopmentCardList.DrawItem += DevelopmentCardList_DrawItem;
             DevelopmentCardList.Location = new Point(20, 600);
             DevelopmentCardList.Size = new Size(350, 120);
             DevelopmentCardList.Font = new Font("Georgia", 12, FontStyle.Bold);
@@ -479,6 +482,18 @@ namespace catan
                 MessageBox.Show ("Unable to play Development Card");
             }
         }
+        private void DevelopmentCardList_DrawItem( object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0)
+            {
+                return;
+            }
+            e.DrawBackground();
+            DevelopmentCard card = (DevelopmentCard)DevelopmentCardList.Items[e.Index];
+            Image cardImage = GetDevelopmentCardImage(card);
+            e.Graphics.DrawImage(cardImage, e.Bounds.X + 5, Bounds.Y +5, 60, 90);
+            e.DrawFocusRectangle();
+        }
         private Image GetDevelopmentCardImage(DevelopmentCard card)
         {
             if(card.Name == "Knight")
@@ -509,11 +524,11 @@ namespace catan
             {
                 return MarketImage;
             }
-            if(card.Name == "GreatHall")
+            if(card.Name == "Palace")
             {
                 return GreatHallImage;
             }
-            if(card.Name == "Uni")
+            if(card.Name == "University")
             {
                 return UniImage;
             }
@@ -521,11 +536,7 @@ namespace catan
             {
                 return DevCardShieldImage;
             }
-            LibraryImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Library.png"));
-            MarketImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Market.png"));
-            GreatHallImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "GreatHall.png"));
-            UniImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "Uni.png"));
-            DevCardShieldImage = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "Resources", "DevCardShield.png"));
+            return DevCardShieldImage;
         }
         private void RefreshDevelopmentCards()
         {
