@@ -31,15 +31,15 @@ namespace catan
         {
             Graphics g = e.Graphics;
 
-            Pen p = new Pen(Color.Black);
-            Brush brushBlack = new SolidBrush(Color.Black);
-            Brush brushBlue = new SolidBrush(Color.LightBlue);
-            Brush brushsheep = new SolidBrush(Color.LightGreen);
-            Brush brushbrick = new SolidBrush(Color.DarkRed);
-            Brush brushtree = new SolidBrush(Color.DarkOliveGreen);
-            Brush brushrock = new SolidBrush(Color.Gray);
-            Brush brushwheat = new SolidBrush(Color.Yellow);
-            Brush brushdesert = new SolidBrush(Color.LightYellow);
+            using Pen p = new Pen(Color.Black);
+            using Brush brushBlack = new SolidBrush(Color.Black);
+            using Brush brushBlue = new SolidBrush(Color.LightBlue);
+            using Brush brushsheep = new SolidBrush(Color.LightGreen);
+            using Brush brushbrick = new SolidBrush(Color.DarkRed);
+            using Brush brushtree = new SolidBrush(Color.DarkOliveGreen);
+            using Brush brushrock = new SolidBrush(Color.Gray);
+            using Brush brushwheat = new SolidBrush(Color.Yellow);
+            using Brush brushdesert = new SolidBrush(Color.LightYellow);
 
             if (Type == "sheep")
             {
