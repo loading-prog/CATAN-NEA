@@ -61,7 +61,7 @@ namespace catan
             using Brush brushBlack = new SolidBrush(Color.Black);
             using Brush brushWhite = new SolidBrush(Color.White);
 
-            Font font = new Font("Arial", 12, FontStyle.Bold);
+            using Font font = new Font("Arial", 12, FontStyle.Bold);
 
 
             g.FillRectangle(brushWhite, rootx - 60, rooty, 40, 40);
@@ -178,7 +178,7 @@ namespace catan
             using Pen p = new Pen(Color.Black);
             using Brush brushBlack = new SolidBrush(Color.Black);
             using Brush brushWhite = new SolidBrush(Color.White);
-            Font font = new Font("Arial", 18, FontStyle.Bold);
+            using Font font = new Font("Arial", 18, FontStyle.Bold);
             g.FillRectangle(brushBlack, rootx + 200, rooty + 200, 100, 100);
             g.FillRectangle(brushWhite, rootx + 205, rooty + 205, 90, 90);
             g.DrawString("Roll", font, brushBlack, rootx + 218, rooty + 238);
