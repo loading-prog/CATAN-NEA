@@ -34,9 +34,9 @@ namespace catan
         {
             Graphics g = e.Graphics;
 
-            Pen p = new Pen(Color.Black);
-            Brush brushBlack = new SolidBrush(Color.Black);
-            Brush brushWhite = new SolidBrush(Color.White);
+            using Pen p = new Pen(Color.Black);
+            using Brush brushBlack = new SolidBrush(Color.Black);
+            using Brush brushWhite = new SolidBrush(Color.White);
 
 
             for (int i = 0; i < 2; i++)
