@@ -427,7 +427,7 @@ namespace catan
                 ConfirmButton.DialogResult = DialogResult.OK;
                 ResourceSelection.Controls.Add(ConfirmButton);
 
-                if(ResourceSelection.ShowDialog() == DialogResult.OK)
+                if(ResourceSelection.ShowDialog(this) == DialogResult.OK)
                 {
                     return ResourceList.Text;
                 }
@@ -760,8 +760,8 @@ namespace catan
                             }
                             else
                             {
-                                RobberSelectionForm selectionForm = new RobberSelectionForm(playersWithResources);
-                                selectionForm.ShowDialog();
+                                using RobberSelectionForm selectionForm = new RobberSelectionForm(playersWithResources);
+                                selectionForm.ShowDialog(this);
                             
                                 Player victim = selectionForm.SelectedVictim;
                             
@@ -961,8 +961,8 @@ namespace catan
                         {
                             if (gameManager.Theif.GetDiscardedAmount(player) > 0)
                             {
-                                ResourceDiscardForm discardForm = new ResourceDiscardForm(player, gameManager.Theif);
-                                discardForm.ShowDialog();
+                                using ResourceDiscardForm discardForm = new ResourceDiscardForm(player, gameManager.Theif);
+                                discardForm.ShowDialog(this);
                             }
                         }
                         MessageBox.Show("All discarding is complete! Move the Robber!");
@@ -1016,9 +1016,10 @@ namespace catan
             Graphics g = e.Graphics;
             this.Text = $"Catan | GameOver: {gameManager.GameOver} | Robber: {gameManager.WaitingForTheif} | Rolled: {gameManager.HasRolledDice} | Phase: {gameManager.GamePhase} | Free Resources: {gameManager.FreeResourcesRemaining} | Monopoly: {gameManager.WaitingForMonopoly}";
             //Background:
-            Brush bushSea = new SolidBrush(Color.CadetBlue);
-            Brush brushBoard = new SolidBrush(Color.BurlyWood);
-            Brush brushWhite = new SolidBrush(Color.White);
+            using Brush bushSea = new SolidBrush(Color.CadetBlue);
+            using Brush brushBoard = new SolidBrush(Color.BurlyWood);
+            using Brush brushWhite = new SolidBrush(Color.White);
+            
             g.FillRectangle(brushWhite, 0, 0, 3000, 3000);
             g.FillRectangle(brushBoard, 400, 90, 1050, 730);
             g.FillRectangle(bushSea, 415, 105, 1020, 700);
