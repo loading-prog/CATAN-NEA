@@ -57,9 +57,9 @@ namespace catan
         {
             Graphics g = e.Graphics;
 
-            Pen p = new Pen(Color.Black);
-            Brush brushBlack = new SolidBrush(Color.Black);
-            Brush brushWhite = new SolidBrush(Color.White);
+            using Pen p = new Pen(Color.Black);
+            using Brush brushBlack = new SolidBrush(Color.Black);
+            using Brush brushWhite = new SolidBrush(Color.White);
 
             Font font = new Font("Arial", 12, FontStyle.Bold);
 
@@ -162,11 +162,12 @@ namespace catan
         public void MidRoll(object? sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-            Pen p = new Pen(Color.Black);
-            Brush brushBlack = new SolidBrush(Color.Black);
-            Brush brushWhite = new SolidBrush(Color.White);
-            Brush brushRolling = new SolidBrush(Color.LightCoral);
-            Font font = new Font("Arial", 18, FontStyle.Bold);
+            using Pen p = new Pen(Color.Black);
+            using Brush brushBlack = new SolidBrush(Color.Black);
+            using Brush brushWhite = new SolidBrush(Color.White);
+            using Brush brushRolling = new SolidBrush(Color.LightCoral);
+            using Font font = new Font("Arial", 18, FontStyle.Bold);
+            
             g.FillRectangle(brushWhite, rootx + 190, rooty + 190, 120, 120);
             g.FillEllipse(brushRolling, rootx + 60, rooty + 67, 21, 21);
             g.DrawString("Rolling", font, brushBlack, rootx + 205, rooty + 238);
@@ -174,9 +175,9 @@ namespace catan
         public void YourTurn(object? sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-            Pen p = new Pen(Color.Black);
-            Brush brushBlack = new SolidBrush(Color.Black);
-            Brush brushWhite = new SolidBrush(Color.White);
+            using Pen p = new Pen(Color.Black);
+            using Brush brushBlack = new SolidBrush(Color.Black);
+            using Brush brushWhite = new SolidBrush(Color.White);
             Font font = new Font("Arial", 18, FontStyle.Bold);
             g.FillRectangle(brushBlack, rootx + 200, rooty + 200, 100, 100);
             g.FillRectangle(brushWhite, rootx + 205, rooty + 205, 90, 90);
