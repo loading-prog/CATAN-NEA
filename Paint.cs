@@ -70,11 +70,11 @@ namespace catan
                 int rootx = startX;
                 int rooty = startY;
 
-                Brush brushBlack = new SolidBrush(Color.Black);
-                Brush brushBlue = new SolidBrush(Color.LightBlue);
-                Brush TokenRed = new SolidBrush(Color.MediumVioletRed);
-                Font font = new Font("Arial", 18, FontStyle.Bold);
-
+                using Brush brushBlack = new SolidBrush(Color.Black);
+                using Brush brushBlue = new SolidBrush(Color.LightBlue);
+                using Brush TokenRed = new SolidBrush(Color.MediumVioletRed);
+                using Font font = new Font("Arial", 18, FontStyle.Bold);
+                
                 // draw token circle
                 g.FillEllipse(brushBlack, rootx + 38, rooty - 60, 47, 47);
                 g.FillEllipse(brushBlue, rootx + 39, rooty - 59, 44, 44);
