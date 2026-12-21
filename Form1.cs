@@ -446,7 +446,14 @@ namespace catan
             }
             if (gameManager.PlayDevelopmentCard(currentPlayer, selectedCard) == true)
             {
-                MessageBox.Show (selectedCard.Name + "Played");
+                if (selectedCard.CardType == "Knight")
+                {
+                    MessageBox.Show("Knight played! Move the robber to another tile before continuing.");
+                }
+                else
+                {
+                    MessageBox.Show(selectedCard.Name + " Played");
+                }
                 if (selectedCard.Name == "Year of Plenty")
                 {
                     while (gameManager.FreeResourcesRemaining > 0)
@@ -1007,6 +1014,7 @@ namespace catan
         {
             // Use the existing 'utils' field as the drawingUtils argument
             Graphics g = e.Graphics;
+            this.Text = $"Catan | GameOver: {gameManager.GameOver} | Robber: {gameManager.WaitingForTheif} | Rolled: {gameManager.HasRolledDice} | Phase: {gameManager.GamePhase} | Free Resources: {gameManager.FreeResourcesRemaining} | Monopoly: {gameManager.WaitingForMonopoly}";
             //Background:
             Brush bushSea = new SolidBrush(Color.CadetBlue);
             Brush brushBoard = new SolidBrush(Color.BurlyWood);
