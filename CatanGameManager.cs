@@ -605,6 +605,42 @@ namespace catan
                    resource == "Wheat" ||
                    resource == "Ore";
         }
+        public bool CanTrade(Player player)
+        {
+            if (GameOver == true || GamePhase != "Normal")
+                return false;
+        
+            if (player != Players[CurrentPlayerIndex])
+                return false;
+        
+            if (HasRolledDice == false || WaitingForTheif == true)
+                return false;
+        
+            if (FreeResourcesRemaining > 0 || WaitingForMonopoly == true)
+                return false;
+        
+            return true;
+        }
+        public bool BankTrade(Player player, string offeredResource, string requestedResource)
+        {
+            if (CanTrade(player) == false)
+                return false;
+        
+            if (IsValidResource(offeredResource) == false ||
+                IsValidResource(requestedResource) == false)
+                return false;
+        
+            if (offeredResource == requestedResource)
+                return false;
+        
+            if (player.GetResourceAmount(offeredResource) < 4)
+                return false;
+        
+            player.AddResource(offeredResource, -4);
+            player.AddResource(requestedResource, 1);
+        
+            return true;
+        }
         public bool BuyDevelopmentCard(Player player)
         {
             if( GameOver == true)
