@@ -597,6 +597,14 @@ namespace catan
                 Players[playerIndex].TotalVictoryPoints += 2;
             }
         }
+        private bool IsValidResource(string resource)
+        {
+            return resource == "Brick" ||
+                   resource == "Wood" ||
+                   resource == "Sheep" ||
+                   resource == "Wheat" ||
+                   resource == "Ore";
+        }
         public bool BuyDevelopmentCard(Player player)
         {
             if( GameOver == true)
