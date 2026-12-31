@@ -397,13 +397,23 @@ namespace catan
             PlayDevelopmentCardButton.BackColor = Color.Bisque;
             PlayDevelopmentCardButton.Click += PlayDevelopmentCardButton_Click;
             this.Controls.Add(PlayDevelopmentCardButton);
+
+            Button BankTradeButton = new Button();
+            BankTradeButton.Location = new Point(20, 810);
+            BankTradeButton.Size = new Size(350, 60);
+            BankTradeButton.Text = "Bank Trade (4:1)";
+            BankTradeButton.Font = new Font("Georgia", 15, FontStyle.Bold);
+            BankTradeButton.BackColor = Color.Bisque;
+            BankTradeButton.Click += BankTradeButton_Click;
+            
+            this.Controls.Add(BankTradeButton);
         }
 
-        private string SelectResource()
+        private string SelectResource(string title = "Select resource")
         {
             using (Form ResourceSelection = new Form())
             {
-                ResourceSelection.Text = "Select resource";
+                ResourceSelection.Text = title;
                 ResourceSelection.Size = new Size(300, 200);
                 ResourceSelection.StartPosition = FormStartPosition.CenterParent;
 
@@ -433,6 +443,36 @@ namespace catan
                 }
 
                 return "";
+            }
+        }
+        private void BankTradeButton_Click(object? sender, EventArgs e)
+        {
+            Player currentPlayer = gameManager.Players[gameManager.CurrentPlayerIndex];
+        
+            if (gameManager.CanTrade(currentPlayer) == false)
+            {
+                MessageBox.Show("You cannot trade right now.");
+                return;
+            }
+        
+            string offeredResource = SelectResource("Choose 4 resources to offer");
+        
+            if (offeredResource == "")
+                return;
+        
+            string requestedResource = SelectResource("Choose 1 resource to receive");
+        
+            if (requestedResource == "")
+                return;
+        
+            if (gameManager.BankTrade(currentPlayer, offeredResource, requestedResource))
+            {
+                MessageBox.Show("Trade successful!");
+                this.Invalidate();
+            }
+            else
+            {
+                MessageBox.Show("Invalid trade.");
             }
         }
         private void PlayDevelopmentCardButton_Click(object? sender, EventArgs e)
