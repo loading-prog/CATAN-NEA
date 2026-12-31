@@ -65,6 +65,25 @@ namespace catan
                 Wood += amount;
             }
         }
+        public int GetResourceAmount(string resource)
+        {
+            if (resource == "Brick")
+                return Brick;
+        
+            if (resource == "Wood")
+                return Wood;
+        
+            if (resource == "Sheep")
+                return Sheep;
+        
+            if (resource == "Wheat")
+                return Wheat;
+        
+            if (resource == "Ore")
+                return Ore;
+        
+            return 0;
+        }
         public int GetTotalResources ()
         {
             int total = Brick + Wood + Sheep + Wheat + Ore;
