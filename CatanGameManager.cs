@@ -605,6 +605,63 @@ namespace catan
                    resource == "Wheat" ||
                    resource == "Ore";
         }
+        private bool CanSupplyResources(Player player, Dictionary<string, int> resources)
+        {
+            if (resources.Count == 0)
+                return false;
+        
+            foreach (KeyValuePair<string, int> resource in resources)
+            {
+                if (IsValidResource(resource.Key) == false)
+                    return false;
+        
+                if (resource.Value <= 0)
+                    return false;
+        
+                if (player.GetResourceAmount(resource.Key) < resource.Value)
+                    return false;
+            }
+        
+            return true;
+        }
+        public bool CanExecuteTrade(TradeOffer offer)
+        {
+            if (CanTrade(offer.OfferingPlayer) == false)
+                return false;
+        
+            if (Players.Contains(offer.ReceivingPlayer) == false)
+                return false;
+        
+            if (offer.OfferingPlayer == offer.ReceivingPlayer)
+                return false;
+        
+            if (CanSupplyResources(offer.OfferingPlayer, offer.OfferedResources) == false)
+                return false;
+        
+            if (CanSupplyResources(offer.ReceivingPlayer, offer.RequestedResources) == false)
+                return false;
+        
+            return true;
+        }
+        public bool ExecuteTrade(TradeOffer offer)
+        {
+            if (CanExecuteTrade(offer) == false)
+                return false;
+        
+            foreach (KeyValuePair<string, int> resource in offer.OfferedResources)
+            {
+                offer.OfferingPlayer.AddResource(resource.Key, -resource.Value);
+                offer.ReceivingPlayer.AddResource(resource.Key, resource.Value);
+            }
+        
+            foreach (KeyValuePair<string, int> resource in offer.RequestedResources)
+            {
+                offer.ReceivingPlayer.AddResource(resource.Key, -resource.Value);
+                offer.OfferingPlayer.AddResource(resource.Key, resource.Value);
+            }
+        
+            return true;
+        }
         public bool CanTrade(Player player)
         {
             if (GameOver == true || GamePhase != "Normal")
