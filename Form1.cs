@@ -498,7 +498,7 @@ namespace catan
             e.DrawBackground();
             DevelopmentCard card = (DevelopmentCard)DevelopmentCardList.Items[e.Index];
             Image cardImage = GetDevelopmentCardImage(card);
-            e.Graphics.DrawImage(cardImage, e.Bounds.X + 5, Bounds.Y +5, 60, 90);
+            e.Graphics.DrawImage(cardImage, e.Bounds.X + 5, e.Bounds.Y + 5, 60, 90);
             e.DrawFocusRectangle();
         }
         private Image GetDevelopmentCardImage(DevelopmentCard card)
@@ -1054,7 +1054,13 @@ namespace catan
                 g.DrawString(gameManager.Players[i].Username, PlayerFont, Brushes.SaddleBrown, Panelx + 45, Panely + 24);
                 g.DrawString("VP: " + gameManager.Players[i].TotalVictoryPoints, PlayerFont, Brushes.SaddleBrown, Panelx + 245, Panely + 24);
 
-
+                if (i != gameManager.CurrentPlayerIndex)
+                {
+                    g.DrawString("Resource cards: " + gameManager.Players[i].GetTotalResources(),
+                        PlayerFont, Brushes.SaddleBrown, Panelx + 15, Panely + 80);
+                
+                    continue;
+                }
                 int CardY = Panely + 65;
                 int CardWidth = 40;
                 int CardHeight = 48;
